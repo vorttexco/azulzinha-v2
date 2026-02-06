@@ -1,20 +1,7 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react'
+import type { CardFlag } from '@/data/types'
 
-interface CardFlag {
-  name: string;
-  color: string;
-}
-
-const cardFlags: CardFlag[] = [
-  { name: 'ELO', color: '#FF6B00' },
-  { name: 'Mastercard', color: '#EB001B' },
-  { name: 'VISA', color: '#1A1F71' },
-  { name: 'Hipercard', color: '#B3121D' },
-  { name: 'AMEX', color: '#006FCF' },
-  { name: 'Diners', color: '#004E94' },
-];
-
-export function CardFlagsSection() {
+export function CardFlagsSection({ cardFlags }: { cardFlags: CardFlag[] }) {
   return (
     <section className="py-12 lg:py-16 bg-white">
       <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12">
@@ -48,5 +35,5 @@ export function CardFlagsSection() {
         </div>
       </div>
     </section>
-  );
+  )
 }

@@ -1,91 +1,42 @@
-import { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
+'use client'
 
-interface Testimonial {
-  id: number;
-  name: string;
-  role: string;
-  company: string;
-  content: string;
-  avatarPlaceholder: string;
-}
+import { useState, useEffect } from 'react'
+import { ChevronLeft, ChevronRight, Quote } from 'lucide-react'
+import type { Testimonial } from '@/data/types'
 
-const testimonials: Testimonial[] = [
-  {
-    id: 1,
-    name: 'Luis Lima',
-    role: 'Diretor de Estabelecimento',
-    company: 'Loja de Conveniência',
-    content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed tincidunt pulvinar metus, eu cursus mi tincidunt at. Tempus ac neque a, lacinia iaculis.',
-    avatarPlaceholder: 'LL',
-  },
-  {
-    id: 2,
-    name: 'Marcos Silva',
-    role: 'Diretor de Mercado',
-    company: 'Supermercado Silva',
-    content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed tincidunt pulvinar metus, eu cursus mi tincidunt at. Tempus ac neque a, lacinia iaculis.',
-    avatarPlaceholder: 'MS',
-  },
-  {
-    id: 3,
-    name: 'Carla Dias',
-    role: 'Diretor de Restaurante',
-    company: 'Restaurante Sabor',
-    content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed tincidunt pulvinar metus, eu cursus mi tincidunt at. Tempus ac neque a, lacinia iaculis.',
-    avatarPlaceholder: 'CD',
-  },
-  {
-    id: 4,
-    name: 'Ana Paula',
-    role: 'Gerente de Loja',
-    company: 'Boutique Fashion',
-    content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed tincidunt pulvinar metus, eu cursus mi tincidunt at. Tempus ac neque a, lacinia iaculis.',
-    avatarPlaceholder: 'AP',
-  },
-  {
-    id: 5,
-    name: 'Roberto Costa',
-    role: 'Proprietário',
-    company: 'Padaria do Bairro',
-    content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed tincidunt pulvinar metus, eu cursus mi tincidunt at. Tempus ac neque a, lacinia iaculis.',
-    avatarPlaceholder: 'RC',
-  },
-];
-
-export function TestimonialsCarousel() {
-  const [currentIndex, setCurrentIndex] = useState(1);
-  const [isMobile, setIsMobile] = useState(false);
+export function TestimonialsCarousel({ testimonials }: { testimonials: Testimonial[] }) {
+  const [currentIndex, setCurrentIndex] = useState(1)
+  const [isMobile, setIsMobile] = useState(false)
 
   useEffect(() => {
     const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
+      setIsMobile(window.innerWidth < 768)
+    }
+    checkMobile()
+    window.addEventListener('resize', checkMobile)
+    return () => window.removeEventListener('resize', checkMobile)
+  }, [])
 
   const handlePrev = () => {
-    const newIndex = currentIndex === 0 ? testimonials.length - 1 : currentIndex - 1;
-    setCurrentIndex(newIndex);
-  };
+    const newIndex = currentIndex === 0 ? testimonials.length - 1 : currentIndex - 1
+    setCurrentIndex(newIndex)
+  }
 
   const handleNext = () => {
-    const newIndex = currentIndex === testimonials.length - 1 ? 0 : currentIndex + 1;
-    setCurrentIndex(newIndex);
-  };
+    const newIndex = currentIndex === testimonials.length - 1 ? 0 : currentIndex + 1
+    setCurrentIndex(newIndex)
+  }
 
   const getVisibleIndices = () => {
     if (isMobile) {
-      return [currentIndex];
+      return [currentIndex]
     }
-    const prev = currentIndex === 0 ? testimonials.length - 1 : currentIndex - 1;
-    const next = currentIndex === testimonials.length - 1 ? 0 : currentIndex + 1;
-    return [prev, currentIndex, next];
-  };
+    const prev = currentIndex === 0 ? testimonials.length - 1 : currentIndex - 1
+    const next = currentIndex === testimonials.length - 1 ? 0 : currentIndex + 1
+    return [prev, currentIndex, next]
+  }
 
-  const visibleIndices = getVisibleIndices();
+  const visibleIndices = getVisibleIndices()
 
   return (
     <section className="py-16 lg:py-24 bg-white overflow-hidden">
@@ -142,11 +93,11 @@ export function TestimonialsCarousel() {
             ) : (
               // Desktop: Three cards with opacity
               testimonials.map((testimonial, index) => {
-                const isVisible = visibleIndices.includes(index);
-                const isCenter = index === currentIndex;
-                
-                if (!isVisible) return null;
-                
+                const isVisible = visibleIndices.includes(index)
+                const isCenter = index === currentIndex
+
+                if (!isVisible) return null
+
                 return (
                   <div
                     key={testimonial.id}
@@ -204,7 +155,7 @@ export function TestimonialsCarousel() {
                       </div>
                     </div>
                   </div>
-                );
+                )
               })
             )}
           </div>
@@ -227,5 +178,5 @@ export function TestimonialsCarousel() {
         </div>
       </div>
     </section>
-  );
+  )
 }

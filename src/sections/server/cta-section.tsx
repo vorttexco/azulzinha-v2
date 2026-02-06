@@ -1,7 +1,10 @@
-import { Button } from '@/components/ui/button';
-import { ArrowRight, TrendingUp } from 'lucide-react';
+import { Button } from '@/components/ui/button'
+import { ArrowRight, TrendingUp } from 'lucide-react'
+import type { CTAData } from '@/data/types'
 
-export function CTASection() {
+export function CTASection({ data }: { data: CTAData }) {
+  const titleLines = data.title.split('\n')
+
   return (
     <section className="py-16 lg:py-24 bg-neutral-50">
       <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12">
@@ -10,22 +13,23 @@ export function CTASection() {
             {/* Left Content */}
             <div className="p-8 lg:p-12 xl:p-16">
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-4 leading-tight">
-                Com azulzinha da
-                <br />
-                CAIXA você pode
-                <br />
-                muito mais!
+                {titleLines.map((line, i) => (
+                  <span key={i}>
+                    {line}
+                    {i < titleLines.length - 1 && <br />}
+                  </span>
+                ))}
               </h2>
-              
+
               <p className="text-white/80 mb-8 max-w-md">
-                Conte com as melhores taxas e condições para crescer, gerir e prosperar com seu negócio.
+                {data.subtitle}
               </p>
 
               <Button
                 size="lg"
                 className="bg-brand-orange hover:bg-brand-orange-dark text-white font-semibold px-8 py-6 text-base group"
               >
-                Peça já a sua
+                {data.ctaText}
                 <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
               </Button>
             </div>
@@ -41,7 +45,7 @@ export function CTASection() {
                   <span className="text-white/60 text-sm">Imagem: Empreendedor de sucesso</span>
                 </div>
               </div>
-              
+
               {/* Decorative Elements */}
               <div className="absolute top-1/4 right-1/4 w-32 h-32 bg-brand-orange/20 rounded-full blur-3xl" />
               <div className="absolute bottom-1/4 left-1/4 w-24 h-24 bg-white/10 rounded-full blur-2xl" />
@@ -50,5 +54,5 @@ export function CTASection() {
         </div>
       </div>
     </section>
-  );
+  )
 }

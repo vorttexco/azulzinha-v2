@@ -1,25 +1,22 @@
-import { useState, useEffect } from 'react';
-import { Menu, X, Search, User } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+'use client'
 
-export function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+import { useState, useEffect } from 'react'
+import Link from 'next/link'
+import { Menu, X, Search, User } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import type { NavLink } from '@/data/types'
+
+export function Navbar({ navLinks }: { navLinks: NavLink[] }) {
+  const [isScrolled, setIsScrolled] = useState(false)
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const navLinks = [
-    { label: 'Para sua empresa', href: '#empresa' },
-    { label: 'Para você', href: '#voce' },
-    { label: 'Blog', href: '#blog' },
-    { label: 'Ajuda', href: '#ajuda' },
-  ];
+      setIsScrolled(window.scrollY > 10)
+    }
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   return (
     <header
@@ -32,7 +29,7 @@ export function Navbar() {
       <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12">
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
-          <a href="/" className="flex items-center gap-2">
+          <Link href="/" className="flex items-center gap-2">
             <div className="w-10 h-10 bg-brand-blue rounded-lg flex items-center justify-center">
               <span className="text-white font-bold text-lg">a</span>
             </div>
@@ -44,7 +41,7 @@ export function Navbar() {
                 powered by VISA
               </span>
             </div>
-          </a>
+          </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-8">
@@ -143,5 +140,5 @@ export function Navbar() {
         </nav>
       </div>
     </header>
-  );
+  )
 }

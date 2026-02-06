@@ -1,86 +1,45 @@
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
-import { useState, useRef } from 'react';
+'use client'
 
-interface Product {
-  id: number;
-  name: string;
-  description: string;
-  features: string[];
-  imagePlaceholder: string;
-  link: string;
-}
+import { useState, useRef } from 'react'
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
+import type { Product } from '@/data/types'
 
-const products: Product[] = [
-  {
-    id: 1,
-    name: 'Clover Flex',
-    description: 'Receba pagamentos e gerencie seu negócio com flexibilidade e tenha todos os recursos na palma da mão com um checkout rápido e prático.',
-    features: ['Portátil', 'Tela touchscreen', 'Wi-Fi e 4G'],
-    imagePlaceholder: 'Clover Flex',
-    link: '#',
-  },
-  {
-    id: 2,
-    name: 'Clover Mini',
-    description: 'Aceite uma variedade de meios de pagamento, tenha uma visão completa do negócio.',
-    features: ['Compacto', 'Multiusuário', 'Gestão integrada'],
-    imagePlaceholder: 'Clover Mini',
-    link: '#',
-  },
-  {
-    id: 3,
-    name: 'azulzinha smart',
-    description: 'Nossa azulzinha mais completa, moderna, eficiente e com muito mais funcionalidades para multiplicar seu sucesso.',
-    features: ['Alta performance', 'Bateria longa', 'Conectividade total'],
-    imagePlaceholder: 'azulzinha smart',
-    link: '#',
-  },
-  {
-    id: 4,
-    name: 'azulzinha pro',
-    description: 'Nossa azulzinha mais prática e versátil. Ideal para levar até o cliente e agilizar o atendimento.',
-    features: ['Portátil', 'Impressora integrada', 'Bateria de longa duração'],
-    imagePlaceholder: 'azulzinha pro',
-    link: '#',
-  },
-];
-
-export function ProductsSection() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const carouselRef = useRef<HTMLDivElement>(null);
+export function ProductsSection({ products }: { products: Product[] }) {
+  const [currentIndex, setCurrentIndex] = useState(0)
+  const carouselRef = useRef<HTMLDivElement>(null)
 
   const scrollToIndex = (index: number) => {
     if (carouselRef.current) {
-      const cardWidth = carouselRef.current.scrollWidth / products.length;
+      const cardWidth = carouselRef.current.scrollWidth / products.length
       carouselRef.current.scrollTo({
         left: cardWidth * index,
         behavior: 'smooth',
-      });
+      })
     }
-  };
+  }
 
   const handlePrev = () => {
-    const newIndex = currentIndex === 0 ? products.length - 1 : currentIndex - 1;
-    setCurrentIndex(newIndex);
-    scrollToIndex(newIndex);
-  };
+    const newIndex = currentIndex === 0 ? products.length - 1 : currentIndex - 1
+    setCurrentIndex(newIndex)
+    scrollToIndex(newIndex)
+  }
 
   const handleNext = () => {
-    const newIndex = currentIndex === products.length - 1 ? 0 : currentIndex + 1;
-    setCurrentIndex(newIndex);
-    scrollToIndex(newIndex);
-  };
+    const newIndex = currentIndex === products.length - 1 ? 0 : currentIndex + 1
+    setCurrentIndex(newIndex)
+    scrollToIndex(newIndex)
+  }
 
   const handleScroll = () => {
     if (carouselRef.current) {
-      const scrollLeft = carouselRef.current.scrollLeft;
-      const cardWidth = carouselRef.current.scrollWidth / products.length;
-      const newIndex = Math.round(scrollLeft / cardWidth);
+      const scrollLeft = carouselRef.current.scrollLeft
+      const cardWidth = carouselRef.current.scrollWidth / products.length
+      const newIndex = Math.round(scrollLeft / cardWidth)
       if (newIndex !== currentIndex) {
-        setCurrentIndex(newIndex);
+        setCurrentIndex(newIndex)
       }
     }
-  };
+  }
 
   return (
     <section className="py-16 lg:py-24 bg-white">
@@ -151,7 +110,7 @@ export function ProductsSection() {
                   <p className="text-sm text-neutral-600 mb-4 line-clamp-3">
                     {product.description}
                   </p>
-                  
+
                   {/* Features Tags */}
                   <div className="flex flex-wrap gap-2 mb-4">
                     {product.features.map((feature, idx) => (
@@ -163,7 +122,7 @@ export function ProductsSection() {
                       </span>
                     ))}
                   </div>
-                  
+
                   <a
                     href={product.link}
                     className="inline-flex items-center gap-2 text-sm font-medium text-brand-blue hover:text-brand-blue-dark transition-colors group/link"
@@ -182,8 +141,8 @@ export function ProductsSection() {
               <button
                 key={index}
                 onClick={() => {
-                  setCurrentIndex(index);
-                  scrollToIndex(index);
+                  setCurrentIndex(index)
+                  scrollToIndex(index)
                 }}
                 className={`w-2 h-2 rounded-full transition-all ${
                   index === currentIndex
@@ -197,5 +156,5 @@ export function ProductsSection() {
         </div>
       </div>
     </section>
-  );
+  )
 }
