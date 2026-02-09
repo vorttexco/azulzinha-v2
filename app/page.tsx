@@ -1,3 +1,13 @@
+import { Navbar } from '@/sections/client/navbar'
+import { HeroSection } from '@/sections/server/hero-section'
+import { FeaturesCarousel } from '@/sections/client/features-carousel'
+import { ExplanationBlock } from '@/sections/server/explanation-block'
+import { ProductsSection } from '@/sections/client/products-section'
+import { AdvantagesSection } from '@/sections/server/advantages-section'
+import { CardFlagsSection } from '@/sections/server/card-flags-section'
+import { TestimonialsCarousel } from '@/sections/client/testimonials-carousel'
+import { CTASection } from '@/sections/server/cta-section'
+import { Footer } from '@/sections/server/footer'
 import {
   getHeroData,
   getFeatures,
@@ -10,17 +20,6 @@ import {
   getCTAData,
   getNavLinks,
 } from '@/data/services/content.service'
-
-import { Navbar } from '@/sections/client/navbar'
-import { HeroSection } from '@/sections/server/hero-section'
-import { FeaturesCarousel } from '@/sections/client/features-carousel'
-import { ExplanationBlock } from '@/sections/server/explanation-block'
-import { ProductsSection } from '@/sections/client/products-section'
-import { AdvantagesSection } from '@/sections/server/advantages-section'
-import { CardFlagsSection } from '@/sections/server/card-flags-section'
-import { TestimonialsCarousel } from '@/sections/client/testimonials-carousel'
-import { CTASection } from '@/sections/server/cta-section'
-import { Footer } from '@/sections/server/footer'
 
 export default async function HomePage() {
   const [

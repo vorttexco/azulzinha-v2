@@ -107,7 +107,7 @@ export function Footer({ columns }: { columns: FooterColumn[] }) {
                 className="flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors"
               >
                 Dúvidas?
-                <ExternalLink className="w-4 h-4" />
+                <ExternalLink className="w-4 h-4 text-brand-orange" />
               </a>
             </div>
           </div>

@@ -1,12 +1,12 @@
-import { navLinks } from '../navbar.data'
-import { heroData } from '../hero.data'
-import { features } from '../features.data'
-import { explanationTitle, explanationDescription, explanationAdvantages } from '../explanation.data'
-import { products } from '../products.data'
-import { advantages } from '../advantages.data'
-import { cardFlags } from '../card-flags.data'
-import { testimonials } from '../testimonials.data'
-import { footerColumns } from '../footer.data'
+import { navLinks } from '@/data/navbar.data'
+import { heroData } from '@/data/hero.data'
+import { features } from '@/data/features.data'
+import { explanationTitle, explanationDescription, explanationAdvantages } from '@/data/explanation.data'
+import { products } from '@/data/products.data'
+import { advantages } from '@/data/advantages.data'
+import { cardFlags } from '@/data/card-flags.data'
+import { testimonials } from '@/data/testimonials.data'
+import { footerColumns } from '@/data/footer.data'
 import type {
   NavLink,
   HeroData,
@@ -18,7 +18,7 @@ import type {
   Testimonial,
   FooterColumn,
   CTAData,
-} from '../types'
+} from '@/data/types'
 
 export async function getNavLinks(): Promise<NavLink[]> {
   return navLinks

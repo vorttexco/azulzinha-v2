@@ -1,6 +1,6 @@
 import Image from 'next/image'
-import { Button } from '@/components/ui/button'
 import { ArrowRight, Check } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 import type { HeroData } from '@/data/types'
 
 export function HeroSection({ data }: { data: HeroData }) {

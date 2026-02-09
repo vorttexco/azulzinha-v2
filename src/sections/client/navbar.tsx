@@ -76,7 +76,7 @@ export function Navbar({ navLinks }: { navLinks: NavLink[] }) {
                 isScrolled ? 'text-neutral-700' : 'text-white'
               }`}
             >
-              <User className="w-5 h-5" />
+              <User className="w-5 h-5 text-brand-orange" />
               Portal de Acesso
             </a>
             <Button
@@ -129,7 +129,7 @@ export function Navbar({ navLinks }: { navLinks: NavLink[] }) {
             href="#portal"
             className="py-3 px-4 text-neutral-700 font-medium hover:bg-neutral-50 rounded-lg transition-colors flex items-center gap-2"
           >
-            <User className="w-5 h-5" />
+            <User className="w-5 h-5 text-brand-orange" />
             Portal de Acesso
           </a>
           <Button
