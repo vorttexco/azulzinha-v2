@@ -16,7 +16,7 @@ import {
   getAdvantages,
   getCardFlags,
   getTestimonials,
-  getFooterColumns,
+  getFooterData,
   getCTAData,
   getNavLinks,
 } from '@/data/services/content.service'
@@ -31,7 +31,7 @@ export default async function HomePage() {
     advantages,
     cardFlags,
     testimonials,
-    footerColumns,
+    footerData,
     ctaData,
   ] = await Promise.all([
     getNavLinks(),
@@ -42,7 +42,7 @@ export default async function HomePage() {
     getAdvantages(),
     getCardFlags(),
     getTestimonials(),
-    getFooterColumns(),
+    getFooterData(),
     getCTAData(),
   ])
 
@@ -59,7 +59,7 @@ export default async function HomePage() {
         <TestimonialsCarousel testimonials={testimonials} />
         <CTASection data={ctaData} />
       </main>
-      <Footer columns={footerColumns} />
+      <Footer data={footerData} />
     </div>
   )
 }

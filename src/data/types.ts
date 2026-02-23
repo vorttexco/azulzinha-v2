@@ -57,12 +57,56 @@ export interface FooterColumn {
   links: FooterLink[]
 }
 
+export interface FooterPhone {
+  number: string
+  label: string
+}
+
+export interface FooterData {
+  columns: FooterColumn[]
+  whatsapp: {
+    label: string
+    phone: string
+  }
+  centralRelacionamento: {
+    title: string
+    phones: FooterPhone[]
+    schedule: string
+  }
+  caixaTem: {
+    title: string
+    description: string
+  }
+  ouvidoria: {
+    title: string
+    phone: string
+    schedule: string
+  }
+  bottomBar: {
+    copyright: string
+    sacLabel: string
+    sacPhone: string
+  }
+}
+
 export interface HeroData {
   title: string
   subtitle: string
   benefits: string[]
   ctaText: string
   backgroundImage: string
+}
+
+export interface CloverDiscoveryHighlight {
+  label: string
+  description: string
+}
+
+export interface CloverDiscoveryData {
+  title: string
+  paragraphs: string[]
+  highlights: CloverDiscoveryHighlight[]
+  imagePlaceholder: string
 }
 
 export interface CTAData {

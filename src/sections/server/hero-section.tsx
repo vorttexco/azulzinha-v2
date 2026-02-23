@@ -21,7 +21,7 @@ export function HeroSection({ data }: { data: HeroData }) {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 xl:px-12 py-24 lg:py-32">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-12 py-24 lg:py-32">
         <div className="max-w-3xl">
           <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-white leading-tight mb-6">
             {titleLines.map((line, i) => (

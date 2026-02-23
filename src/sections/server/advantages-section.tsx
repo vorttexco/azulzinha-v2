@@ -4,7 +4,7 @@ import type { Advantage } from '@/data/types'
 export function AdvantagesSection({ advantages }: { advantages: Advantage[] }) {
   return (
     <section className="py-16 lg:py-24 bg-neutral-50">
-      <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-12">
         {/* Section Header */}
         <div className="text-center mb-12 lg:mb-16">
           <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-neutral-800 max-w-3xl mx-auto leading-relaxed">

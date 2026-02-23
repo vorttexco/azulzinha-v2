@@ -44,7 +44,7 @@ export function FeaturesCarousel({ features }: { features: FeatureCard[] }) {
 
   return (
     <section className="py-16 lg:py-24 bg-white">
-      <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-12">
         {/* Section Header */}
         <div className="text-center mb-12">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-neutral-800 mb-4">

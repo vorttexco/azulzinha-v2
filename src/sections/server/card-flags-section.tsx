@@ -4,7 +4,7 @@ import type { CardFlag } from '@/data/types'
 export function CardFlagsSection({ cardFlags }: { cardFlags: CardFlag[] }) {
   return (
     <section className="py-12 lg:py-16 bg-white">
-      <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-12">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
           {/* Card Flags */}
           <div className="flex flex-wrap justify-center lg:justify-start items-center gap-4 lg:gap-6">

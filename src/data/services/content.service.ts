@@ -6,7 +6,8 @@ import { products } from '@/data/products.data'
 import { advantages } from '@/data/advantages.data'
 import { cardFlags } from '@/data/card-flags.data'
 import { testimonials } from '@/data/testimonials.data'
-import { footerColumns } from '@/data/footer.data'
+import { footerData } from '@/data/footer.data'
+import { cloverDiscoveryData } from '@/data/clover-discovery.data'
 import type {
   NavLink,
   HeroData,
@@ -16,7 +17,8 @@ import type {
   Advantage,
   CardFlag,
   Testimonial,
-  FooterColumn,
+  FooterData,
+  CloverDiscoveryData,
   CTAData,
 } from '@/data/types'
 
@@ -60,8 +62,12 @@ export async function getTestimonials(): Promise<Testimonial[]> {
   return testimonials
 }
 
-export async function getFooterColumns(): Promise<FooterColumn[]> {
-  return footerColumns
+export async function getFooterData(): Promise<FooterData> {
+  return footerData
+}
+
+export async function getCloverDiscoveryData(): Promise<CloverDiscoveryData> {
+  return cloverDiscoveryData
 }
 
 export async function getCTAData(): Promise<CTAData> {
